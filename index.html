@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Miryam Caroline Cabieses</title>
+
+  <!-- PWA / iOS "Add to Home Screen" -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#ff7ad9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Miryam 💖">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icon-180.png">
+
+  <style>
+    :root{
+      --bg1:#0f1020; --bg2:#1b1430; --card:#ffffff10; --card2:#ffffff14;
+      --text:#f6f3ff; --muted:#cfc7ffcc; --accent:#ff7ad9; --accent2:#8be9ff;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 700px at 20% 20%, #ff7ad933, transparent 60%),
+        radial-gradient(900px 600px at 80% 30%, #8be9ff33, transparent 55%),
+        radial-gradient(1200px 800px at 50% 85%, #b18cff22, transparent 60%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      display:flex; align-items:center; justify-content:center; padding:24px;
+      padding-top: calc(24px + env(safe-area-inset-top));
+      padding-bottom: calc(24px + env(safe-area-inset-bottom));
+    }
+    .wrap{width:min(1050px, 100%); display:grid; gap:18px}
+    .hero{
+      background: linear-gradient(180deg, var(--card), transparent);
+      border:1px solid #ffffff20;
+      border-radius: var(--radius);
+      padding:22px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .glow{
+      position:absolute; inset:-120px;
+      background: radial-gradient(circle at 30% 30%, #ff7ad922, transparent 50%),
+                  radial-gradient(circle at 70% 35%, #8be9ff1f, transparent 52%),
+                  radial-gradient(circle at 45% 75%, #b18cff1a, transparent 52%);
+      filter: blur(18px);
+      pointer-events:none;
+    }
+    .titleRow{display:flex; gap:14px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap}
+    h1{
+      margin:0;
+      font-size: clamp(24px, 3.2vw, 38px);
+      letter-spacing:.2px;
+      line-height:1.15;
+    }
+    .subtitle{margin-top:8px; color:var(--muted); max-width:70ch}
+    .btn{
+      appearance:none; border:none; cursor:pointer;
+      background: linear-gradient(135deg, var(--accent), #b18cff);
+      color:#140a1d; font-weight:700;
+      padding:12px 14px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(255,122,217,.22);
+      transition: transform .12s ease, filter .12s ease;
+      display:inline-flex; align-items:center; gap:10px;
+      user-select:none;
+    }
+    .btn:hover{transform: translateY(-1px); filter:saturate(1.05)}
+    .btn:active{transform: translateY(0px) scale(.99)}
+    .btn.secondary{
+      background: linear-gradient(135deg, #ffffff18, #ffffff10);
+      color:var(--text);
+      border:1px solid #ffffff25;
+      box-shadow:none;
+      font-weight:650;
+    }
+    .controls{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .pill{
+      font-size:12px; color:var(--muted);
+      border:1px solid #ffffff24; background:#ffffff0d;
+      padding:8px 10px; border-radius: 999px;
+      display:inline-flex; gap:8px; align-items:center;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap:12px;
+    }
+    .card{
+      background: linear-gradient(180deg, var(--card), var(--card2));
+      border:1px solid #ffffff1f;
+      border-radius: 16px;
+      padding:14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      min-height: 70px;
+      cursor:pointer;
+      transition: transform .12s ease, border-color .12s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    .card:hover{transform: translateY(-2px); border-color:#ffffff35}
+    .num{font-size:12px; color:var(--muted)}
+    .msg{margin-top:6px; font-size:14.5px; line-height:1.35}
+    .hidden{display:none}
+    .modalBackdrop{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.55);
+      display:flex; align-items:center; justify-content:center;
+      padding: 18px;
+      padding-top: calc(18px + env(safe-area-inset-top));
+      padding-bottom: calc(18px + env(safe-area-inset-bottom));
+    }
+    .modal{
+      width:min(720px, 100%);
+      background: linear-gradient(180deg, #ffffff14, #ffffff0e);
+      border:1px solid #ffffff22;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .modalHeader{
+      padding:14px 16px;
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+      border-bottom:1px solid #ffffff1f;
+    }
+    .modalTitle{font-weight:800}
+    .x{
+      border:none; background:#ffffff12; color:var(--text);
+      width:38px; height:38px; border-radius: 12px; cursor:pointer;
+      border:1px solid #ffffff22;
+    }
+    .modalBody{padding:18px 16px}
+    .big{
+      font-size: clamp(18px, 2.3vw, 26px);
+      line-height:1.25;
+      margin: 0 0 14px 0;
+    }
+    .modalFooter{
+      padding:14px 16px;
+      border-top:1px solid #ffffff1f;
+      display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;
+    }
+    .toast{
+      position:fixed; bottom:16px; left:50%;
+      transform:translateX(-50%);
+      background:#111018cc; border:1px solid #ffffff22;
+      color:var(--text); padding:10px 12px; border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,.35);
+      opacity:0; pointer-events:none; transition: opacity .2s ease;
+      max-width:min(520px, 92vw);
+    }
+    .toast.show{opacity:1}
+    .spark{
+      position:absolute; inset:0;
+      background: radial-gradient(circle at 15% 25%, #ff7ad91a, transparent 40%),
+                  radial-gradient(circle at 85% 35%, #8be9ff14, transparent 42%);
+      pointer-events:none;
+      mix-blend-mode: screen;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="glow"></div>
+      <div class="titleRow">
+        <div>
+          <h1 id="heroBtn" style="cursor:pointer; display:inline-block;">
+            Miryam Caroline Cabieses — <span style="color:var(--accent2)">click here</span>
+          </h1>
+          <div class="subtitle">
+            A page of 100 loving notes. Click any tile to open a message. Use “Shuffle” for surprises.
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn" id="openRandom" type="button">💖 Open a random note</button>
+          <button class="btn secondary" id="shuffle" type="button">🔀 Shuffle</button>
+          <span class="pill">✨ <span id="count">100</span> notes</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid" id="grid"></section>
+  </div>
+
+  <div class="modalBackdrop hidden" id="backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modalHeader">
+        <div class="modalTitle" id="modalTitle">A note for Miryam</div>
+        <button class="x" id="closeBtn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modalBody">
+        <p class="big" id="modalMsg"></p>
+        <div class="pill" id="modalMeta"></div>
+      </div>
+      <div class="modalFooter">
+        <button class="btn secondary" id="copyBtn" type="button">📋 Copy note</button>
+        <button class="btn" id="nextBtn" type="button">💞 Next random</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    const messages = [
+      "I choose you—today, tomorrow, and every day after that.",
+      "You make the world softer, brighter, and more worth living in.",
+      "I’m proud of you, and I’m grateful I get to love you.",
+      "You’re my favorite place to be—no matter where we are.",
+      "I love the way you exist so beautifully and so genuinely.",
+      "You’re the calm in my storm and the sparkle in my quiet.",
+      "If love had a name, I’d swear it would sound like yours.",
+      "I want to build a life with you—full of laughter and peace.",
+      "You feel like home to me, in the best way.",
+      "I love you in the small moments and the big dreams.",
+      "You’re my best friend and the love I’ve been waiting for.",
+      "I want to grow old with you and still flirt like teenagers.",
+      "Your smile is my favorite sunrise.",
+      "I’m all in—your heart, your dreams, your future.",
+      "I love how you make ordinary days feel like celebrations.",
+      "You’re my person. My safe place. My forever.",
+      "I want to hold your hand through every chapter of life.",
+      "You are the sweetest “yes” my heart has ever known.",
+      "I love you more every time I learn something new about you.",
+      "You make me want to be gentler, stronger, better.",
+      "I want a future with you—full of love and little adventures.",
+      "You’re the one I’d pick in every lifetime.",
+      "I love the way you light up a room just by being you.",
+      "With you, even silence feels warm.",
+      "I want to celebrate your wins and carry your hard days with you.",
+      "You are my favorite thought and my favorite feeling.",
+      "I love you with a steadiness that doesn’t shake.",
+      "You’re the dream I didn’t know I was allowed to have.",
+      "I want to make you coffee, kiss your forehead, and cheer you on—always.",
+      "I love you in a way that feels like coming alive.",
+      "I want to build traditions with you—little rituals that become our story.",
+      "You deserve a love that is patient, loyal, and kind—I want to give you that.",
+      "I love your laugh. I love your voice. I love your heart.",
+      "You make me believe in forever, and it doesn’t scare me with you.",
+      "I want to learn your love language and speak it fluently.",
+      "You are the gentlest magic in my life.",
+      "I want to be your peace when the world gets loud.",
+      "You’re not just my love—you’re my inspiration.",
+      "I want to dance with you in the kitchen and call it a perfect night.",
+      "I love you with my whole heart, not halfway, not sometimes—fully.",
+      "You’re my favorite kind of beautiful: the kind that’s real.",
+      "I want to protect your heart and honor your trust.",
+      "I love the way you make love feel easy and true.",
+      "You are my greatest “thank you” to the universe.",
+      "I want to build a family with you—full of warmth and joy.",
+      "You are my world, and I love living in it with you.",
+      "I want to be the reason you feel adored and safe.",
+      "You make me want to write love songs with my actions.",
+      "I love you like the ocean loves the moon—constant and pulled toward you.",
+      "I want to be yours in the most intentional way.",
+      "You’re the one I want to come home to, forever.",
+      "I love the way you care—your heart is a gift.",
+      "I want to create a life where you feel cherished every day.",
+      "You are my favorite “what if” turned into “finally.”",
+      "I want to celebrate anniversaries, milestones, and random Tuesdays with you.",
+      "I love you beyond words, so I’ll show you in a thousand ways.",
+      "You make me feel lucky, not just loved.",
+      "I want to be the steady hand that holds you through everything.",
+      "You’re my dream with a heartbeat.",
+      "I love you in a way that feels like destiny and choice at once.",
+      "I want to make you laugh when you’re tired and hold you when you’re quiet.",
+      "You are my favorite yes, my favorite now, my favorite always.",
+      "I want to build a home where love is loud and kindness is normal.",
+      "I love you, and I love the person I am when I’m with you.",
+      "You deserve gentleness—I want to give you oceans of it.",
+      "I want to be your partner in everything: goals, groceries, giggles, and growth.",
+      "I love how you make the world feel more meaningful.",
+      "You’re the one I want to brag about for the rest of my life.",
+      "I want to take care of you in the simple, everyday ways.",
+      "I love you with a loyalty that won’t fade.",
+      "I want to build a future that looks like your happiest self.",
+      "You’re my favorite miracle—quiet, beautiful, real.",
+      "I want to be the love that never makes you question your worth.",
+      "I love you with patience, with passion, with purpose.",
+      "You are my heart’s favorite rhythm.",
+      "I want to be the person you can always lean on.",
+      "I love your mind—your thoughts are beautiful.",
+      "I want to make memories with you that feel like warm sunlight.",
+      "You’re the one I want beside me when life gets big.",
+      "I want to choose you even on the hard days—and love you through them.",
+      "I love you, and I’m grateful for every version of you.",
+      "You’re my favorite reason to believe in love.",
+      "I want to be the calm voice that reminds you: you’re safe with me.",
+      "I love you in ways I didn’t know my heart could hold.",
+      "I want to build a life where you feel seen and treasured.",
+      "You’re my favorite future.",
+      "I love you with tenderness and intention—always.",
+      "I want to make you feel like the most loved person in the room.",
+      "You are my sweetest blessing.",
+      "I want to be your teammate and your biggest fan.",
+      "I love you more than yesterday, and I’ll love you more than today tomorrow.",
+      "You’re the one I want to share victories, worries, and quiet mornings with.",
+      "I want to be the love that feels like peace and excitement together.",
+      "I love the way you make my heart feel safe.",
+      "You are my forever kind of love.",
+      "I want to build a family with you—full of love, laughter, and little feet running around.",
+      "I love you, and I’m not going anywhere.",
+      "You’re my favorite person, my favorite place, my favorite plan.",
+      "I want to marry you and spend my life making you feel adored."
+    ];
+
+    const grid = document.getElementById("grid");
+    const count = document.getElementById("count");
+    count.textContent = messages.length;
+
+    function render(list){
+      grid.innerHTML = "";
+      list.forEach((m, i) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="spark"></div>
+          <div class="num">Note ${String(i+1).padStart(3,"0")}</div>
+          <div class="msg">${escapeHtml(m)}</div>
+        `;
+        card.addEventListener("click", () => openModal(i, m));
+        grid.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str){
+      return str.replace(/[&<>"']/g, s => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+      }[s]));
+    }
+
+    const backdrop = document.getElementById("backdrop");
+    const modalMsg = document.getElementById("modalMsg");
+    const modalMeta = document.getElementById("modalMeta");
+    const closeBtn = document.getElementById("closeBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const toast = document.getElementById("toast");
+
+    function openModal(idx, msg){
+      modalMsg.textContent = msg;
+      modalMeta.textContent = `💌 Note ${idx + 1} of ${messages.length}`;
+      backdrop.classList.remove("hidden");
+      backdrop.setAttribute("aria-hidden","false");
+    }
+    function closeModal(){
+      backdrop.classList.add("hidden");
+      backdrop.setAttribute("aria-hidden","true");
+    }
+
+    function randomIndex(){ return Math.floor(Math.random() * messages.length); }
+
+    closeBtn.addEventListener("click", closeModal);
+    backdrop.addEventListener("click", (e) => { if(e.target === backdrop) closeModal(); });
+    document.addEventListener("keydown", (e) => {
+      if(e.key === "Escape" && !backdrop.classList.contains("hidden")) closeModal();
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      try{
+        await navigator.clipboard.writeText(modalMsg.textContent);
+        showToast("Copied note to clipboard 💖");
+      }catch{
+        showToast("iOS may block clipboard here — you can press and hold to copy.");
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      const idx = randomIndex();
+      openModal(idx, messages[idx]);
+    });
+
+    document.getElementById("openRandom").addEventListener("click", () => {
+      const idx = randomIndex();
+      openModal(idx, messages[idx]);
+    });
+
+    document.getElementById("shuffle").addEventListener("click", () => {
+      const copy = messages.slice();
+      for(let i = copy.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      render(copy);
+      showToast("Shuffled ✨");
+    });
+
+    document.getElementById("heroBtn").addEventListener("click", () => {
+      const idx = randomIndex();
+      openModal(idx, messages[idx]);
+    });
+
+    function showToast(text){
+      toast.textContent = text;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    // Optional SW registration (only works when hosted over https)
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    render(messages);
+  </script>
+</body>
+</html>
